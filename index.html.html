@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratton Oakmont, Inc. — Presenca Digital de Alto Padrao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1f3c;
+    --navy-deep: #071429;
+    --navy-mid: #152b4e;
+    --gold: #b8922a;
+    --gold-light: #d4aa45;
+    --gold-pale: #e8c96a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-light: #c8d4e8;
+    --border: rgba(184,146,42,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--navy-deep);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── PARTÍCULAS DE FUNDO ── */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--gold-pale);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10%  { opacity: 0.4; }
+    90%  { opacity: 0.2; }
+    100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+  }
+
+  /* ── LINHA DOURADA ANIMADA ── */
+  .gold-line {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+    animation: expand-line 1.4s ease forwards;
+  }
+
+  @keyframes expand-line {
+    to { width: 100%; }
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(7,20,41,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 60px; height: 60px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-logo-icon::after {
+    content: '';
+    position: absolute;
+    width: 200%; height: 200%;
+    background: conic-gradient(transparent 0deg, rgba(184,146,42,0.15) 90deg, transparent 180deg);
+    animation: spin 4s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .lion-svg { width: 26px; height: 26px; fill: var(--gold); z-index: 1; }
+
+  .nav-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .nav-brand span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--gold-pale); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 10px 28px;
+    border: 1px solid var(--gold);
+    color: var(--gold) !important;
+    font-weight: 600 !important;
+    transition: all 0.3s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold) !important;
+    color: var(--navy-deep) !important;
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    background: 
+      radial-gradient(ellipse at 50% 0%, rgba(184,146,42,0.12) 0%, transparent 60%),
+      linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fade-up 0.8s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fade-up 0.8s ease 0.5s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold-pale);
+    font-weight: 400;
+  }
+
+  .hero-title-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: 300;
+    color: var(--text-light);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fade-up 0.8s ease 0.65s forwards;
+  }
+
+  .hero-divider {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+    animation: expand-line 1.2s ease 0.9s forwards;
+    max-width: 300px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--text-light);
+    max-width: 600px;
+    line-height: 1.9;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fade-up 0.8s ease 1s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fade-up 0.8s ease 1.2s forwards;
+  }
+
+  .btn-primary {
+    padding: 16px 44px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { background: var(--gold-pale); box-shadow: 0 0 40px rgba(184,146,42,0.5); }
+
+  .btn-secondary {
+    padding: 16px 44px;
+    background: transparent;
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold-pale);
+  }
+
+  /* ── COUNTERS ── */
+  #stats {
+    position: relative;
+    z-index: 1;
+    padding: 80px 60px;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 30px 20px;
+    border-right: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .stat-item:last-child { border-right: none; }
+  .stat-item.visible { opacity: 1; transform: translateY(0); }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--gold-pale);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { position: relative; z-index: 1; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 54px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--white);
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold-pale);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.9;
+    max-width: 520px;
+    margin-top: 20px;
+  }
+
+  /* ── SERVIÇOS ── */
+  #servicos {
+    padding: 120px 60px;
+    background: var(--navy-deep);
+  }
+
+  .servicos-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .servicos-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .servicos-header .section-desc {
+    margin: 20px auto 0;
+  }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .servico-card {
+    background: var(--navy);
+    padding: 52px 40px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.4s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, background 0.4s ease;
+  }
+
+  .servico-card.visible { opacity: 1; transform: translateY(0); }
+
+  .servico-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .servico-card:hover { background: var(--navy-mid); }
+  .servico-card:hover::before { transform: scaleX(1); }
+
+  .servico-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(184,146,42,0.1);
+    position: absolute;
+    top: 20px; right: 30px;
+    line-height: 1;
+    transition: color 0.4s;
+  }
+
+  .servico-card:hover .servico-number { color: rgba(184,146,42,0.2); }
+
+  .servico-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .servico-card:hover .servico-icon {
+    border-color: var(--gold);
+    background: rgba(184,146,42,0.08);
+  }
+
+  .servico-icon svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  .servico-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .servico-desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.85;
+    margin-bottom: 28px;
+  }
+
+  .servico-link {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+  }
+
+  .servico-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .servico-card:hover .servico-link::after { width: 100%; }
+
+  /* ── POR QUE NOS ── */
+  #porque {
+    padding: 120px 60px;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+  }
+
+  .porque-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .porque-visual {
+    position: relative;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .porque-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+
+  .ring-1 { width: 300px; height: 300px; animation-delay: 0s; }
+  .ring-2 { width: 400px; height: 400px; animation-delay: 0.5s; opacity: 0.6; }
+  .ring-3 { width: 500px; height: 500px; animation-delay: 1s; opacity: 0.3; }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.03); opacity: 0.4; }
+  }
+
+  .porque-center {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 60px rgba(184,146,42,0.15);
+  }
+
+  .porque-center-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    color: var(--gold-pale);
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .porque-center-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .razoes-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-top: 40px;
+  }
+
+  .razao-item {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateX(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .razao-item.visible { opacity: 1; transform: translateX(0); }
+
+  .razao-bullet {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .razao-bullet svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  .razao-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .razao-desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  /* ── PROCESSO ── */
+  #processo {
+    padding: 120px 60px;
+    background: var(--navy-deep);
+    border-top: 1px solid var(--border);
+  }
+
+  .processo-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .processo-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+
+  .processo-header .section-desc { margin: 20px auto 0; }
+
+  .processo-steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .processo-steps::before {
+    content: '';
+    position: absolute;
+    left: 30px; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+  }
+
+  .passo {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    padding: 48px 0 48px 0;
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .passo:last-child { border-bottom: none; }
+  .passo.visible { opacity: 1; transform: translateY(0); }
+
+  .passo-num {
+    width: 60px; height: 60px;
+    background: var(--gold);
+    color: var(--navy-deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .passo-content { padding-top: 10px; }
+
+  .passo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .passo-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.85;
+    max-width: 600px;
+  }
+
+  /* ── DEPOIMENTOS ── */
+  #depoimentos {
+    padding: 120px 60px;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+  }
+
+  .depoimentos-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .depoimentos-header {
+    text-align: center;
+    margin-bottom: 72px;
+  }
+
+  .depo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .depo-card {
+    background: var(--navy);
+    padding: 44px 36px;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .depo-card.visible { opacity: 1; transform: translateY(0); }
+
+  .depo-quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    color: rgba(184,146,42,0.2);
+    line-height: 0.8;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .depo-text {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+
+  .depo-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+
+  .star { color: var(--gold); font-size: 14px; }
+
+  .depo-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .depo-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--navy-mid));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--navy-deep);
+    font-weight: 700;
+  }
+
+  .depo-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  .depo-role {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  /* ── CTA PRINCIPAL ── */
+  #cta {
+    padding: 140px 60px;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(184,146,42,0.1) 0%, transparent 70%),
+      var(--navy-deep);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .cta-inner { max-width: 700px; margin: 0 auto; }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .cta-title em { font-style: italic; color: var(--gold-pale); }
+
+  .cta-sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin: 24px 0 48px;
+  }
+
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── CONTATO / MAPA ── */
+  #contato {
+    padding: 120px 60px;
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+  }
+
+  .contato-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contato-info .section-desc { margin-bottom: 40px; }
+
+  .contato-details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .contato-detail {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contato-detail-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contato-detail-icon svg { width: 18px; height: 18px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+  .contato-detail-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .contato-detail-value {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .mapa-wrapper {
+    position: relative;
+  }
+
+  .mapa-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .mapa-container {
+    width: 100%;
+    height: 360px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mapa-container iframe {
+    width: 100%; height: 100%;
+    border: none;
+    filter: grayscale(20%) invert(5%);
+  }
+
+  .mapa-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-deep);
+    border-top: 1px solid var(--border);
+    padding: 60px 60px 40px;
+  }
+
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 36px;
+  }
+
+  .footer-brand-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .footer-brand-sub {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .footer-about {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-light);
+    line-height: 1.8;
+  }
+
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 13.5px;
+    font-weight: 300;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--gold-pale); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(200,212,232,0.5);
+    font-weight: 300;
+  }
+
+  .footer-legal {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BARRA DE PROGRESSO ── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--gold);
+    width: 0%;
+    z-index: 200;
+    transition: width 0.1s;
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #stats { padding: 60px 24px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    #servicos, #porque, #processo, #depoimentos, #cta, #contato, footer { padding: 80px 24px; }
+    .servicos-grid, .depo-grid { grid-template-columns: 1fr; }
+    .porque-inner, .contato-inner { grid-template-columns: 1fr; gap: 60px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra de progresso -->
+<div id="progress-bar"></div>
+
+<!-- Partículas -->
+<div id="particles"></div>
+
+<!-- Navbar -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAIAAAD6XpeDAAAQAElEQVR4AezdC/RVVdUo8MaXSKjf0IrAIPR60bBS8406Ev1SwxeF9lBKTfOtqUmaSKZQXZESMAkllRQtwTIgSUoQ5ZEl8ZTAMAEDA8FH6Cj0kjq8v5i3dfe3z9mHP/+z/687OGO2mnvutddee77nXID/8c62X5vlwH+8a9uvzXJgm/DarOje9a5twtsmvDbMgTa89W2Wt014bZgDbXjr/z9Y3v/e/PvLX/7y+9//fty4cT/4wQ/+13//ff/737/33nt/85vf/PnPf37llVdMf/vtt9uw0P699bYqPGJ46KGHyOmMM87o1KnTXnvtdd11102cOPGvf/2rT+vWrdv//PcPvvPOO2/YsOF3v/vd0KFDP//5z3fo0OGII464/vrrSZq8X3vtNY+0RWhC4ZXODhbz1FNPYfrJJ5980UUX/exnPyO2AQMGPPPMM3/4wx8I8pprrvnKV77ymc985sADD/zoRz/6Pzb/Pv7xjx999NFf+MIXrrjiiu9973s//elP165d+8ADDyD+6U9/+uY3v/mlL33p3HPP/fnPf84o25ZFtg3hsQ8yIyoOcM899xw+fPhjjz1GWp07d16wYAEp/uQnP/nx5t8vfvELk1euXPnCCy+88cYbrGrVqlVEPnny5JhjNH/q1Kn/+Mc/SNQ6xMkc//jHP+6xxx5f/vKXQ4qla15TLNiqhffaa69h5Sc/+Un28ZGPfISFEdhhhx02Y8aMyy67jBg4wOOOO+7ss892GXDWWWf16dPHI4cffjibO+SQQ+AnnHAC+oUXXhhz2NlnP/tZbpXAUIYNG8avXnzxxc8999yll14qNPbt2xddEG3lhthKhcdu7rjjDuFq7ty5I0aMYB9cIIsZPXr0k08++alPfWrkyJHc4Ic//GEsnjJlisurr776xBNPZJ3/ufm3yy67dNz823z1n8R81FFHnXfeeTfeeOP9999v2e23375fv34eHDhwIBulChYXMkeNGjVp0iRStxpDZLVNYTSlrNnqhMfaiI3uL1++nCkIY/weO3jppZfkJiLcqaeeyuNJJ5nUkUceecQRR3zxi1/8xje+8cMf/vDxxx8vYsoHPvABcZGH/M53vsME2eIxxxzTs2dPVsiODzrooP79+3/961+nDfwzQfbq1Yv7FUG/+tWvfu5zn6MiRSu3IL11CY/L2meffYiNMQUTWQO+s49Pf/rTMsybbrrp0EMP3Xfffa+77jqiYig/+tGP+MDg4C233MK7wj/0oQ8xuEDgEMbqLsTjY8eOZaaeJU6BkiCZ6QUXXCBZNVlSIxYKitwpe509ezZ7pSX0Q0ZjhdYDrUV4/KQcEuMwS4STd3z729/GRDhrUKXJHhkZmUkRsQ+Xv/Wtb/Fvs2bNwmgUl//85z/JA84u//73v0NISHYDYXNG8jOBBghy06dPZ1iIAaTIgvfff3+26FkjaTE4o3d5adeuXYlQDG49gbBVCI+f7NKlC90X2zgrrOfQCBJbZSiRBGKfywDJPet5//vfz/WRCl5zbi4x2gTGp6qDBIhnKPCvfe1r733vey1rKUpw7bXXioK//vWv464JgLBJsUePHqIdMQuKtIeYbYM46Yr32idVM7nFoYWFhwsi2Zw5c15++eW9994b92X/+EvZVQUkiuNkk9iEzk96BOvdCjoD4kjTpZB28803xy3jkiVLZJ4QQCTW5zPhZOPyrrvuGjNmDKtFyQKdoBnC6vPPPy8z8gqeYNmyZb/85S+JnO+lZ9n5LYK3pPCwFYPkddiHFzyS9AS/INwXQeY4QnIUX+ZywgknYH3cZTfHHnssgcWlkfNkQJCAefPm7bDDDoEbCUxYTWGSf+aN1Y5SWXdzIKxSC+mS1JRKbdy4kYrImNgiW6deufnNfNliwiMhctKg4o7ISX7BQTEycUWow4Xvfve7RAWYmhG/CJtv3GmnnVACJP1ipHAYl0KamewSo+FBxO4hQ4a4JGbLAvIjM0gAut6NzbB+byFFywZYxxx5LNct7vKilmKIMhfas3r1au+Cm9Mi0DLCE+RuuOEGJZR0Di8uueSS448/HnG//fb77W9/ixEc5qZNm0hLQSYf0bpUwPXv35+yL168mJsFUhU+kMkiugQmi3bTpk2zMtwEQBhkQMZCnZUD/mvzL3B0ps92Bw0a5C1W4DNJF1gz5tAqImeCdmUyyU2YMEEOrNJHbyn5NbfwpGpqAD1l3Q1cU1HhRfv27akw9uFRMAt3FGSkQutl+dwg9yWVwFZjwMyZM3lIZpqIEDJDh2TBUiTB64ptixYteuedd4gcQJgaB+i9JngXFyqpYWcuA2I/MZqg7pdSUTir+RCBUPaknFfGxJzmHJtbeIMHD3766ad/9atfMYj58+f7eOl4CKDqZ3OD73nPe0yovMue7rrrrhydySrtc0SXJpOT1+mZuUzAWzIgt0xAJEXvIkJidlkV3OUkPGgmWzTyzH379vUhVec3HbH5hMfmxDYt4wcffFDm7ZNkfdSfmoerRMkByXFi/FKO7vKkk07CaMYBz4LUQ5aRpTARh0HepV7EX7FWlBVZAXO3Ez6WtZmgdyqN9KyCzzqCLrwqcBLEJlhqrakcTjnlFNVk89tf8wmPe2Rz/KTIj1mCP8nJNqtyB5FpGim1sRJIlO9NdPmORgzW866JGAgrVypQHXISUxkKr0tdANdqfZmtBhgRki6Tiqesr2mgMLAmRdkcIv81fOITn0DxOi6U2D74wQ+SsXa2AyatOwdV2nuxQjOMzSQ8AiM8vMCddu3a6fGjhOTkgeJQAlYCRCP+TZ4CrwRpISbKTuMpE+Qj8hSndME7NkGW2CfhtI5qkq8jJ8aKyKBfffVVr3jrrbcgfKZ8lQjtzWRluzkKO2mIfEQEJUjPAicPciuIIyRzKAGpE2TIT/BzvsEKtV7dbQZoDuGJ8L5fuxIj9DvYnB4mSnweXmBcAlyWpjNKbQ54VeAtzz//fLfiqYQwLBkpyalAZBYshofkKlmbDMjrSJSoqM7OO+/s8t3vfjdE9BLw6AE1Ij95rwcJhm6xY21rOueAF1iHRwXuehzYCWtjfypUH2Llgw8+WAPBrWaAJhce3vXu3Vs4kTGSojyN5PSCi75N7iecYFzRBF5LCvPwww9XTmBYMliSw3HI+PHjV6xYETGVpZLNiy++SFTZB3lLisKpsjnnunPmzJHiMk32FNNog3DopXFZOfK9YieXq38t/6QH4rRFKmeWTmla4Sl+dRGFBwWZzFBUULrR36LPwDLnMvhVNAHd8YJ6AFIVmB13xwj4UjWZJNA0whD5vBdz2SLQPqVVbrE8Fedpp50m16cTLE/5QTNUF+4CSkCfCB5eBORnZeJndhIiwfXuu++mFkXzy6I3rfCcfMpNOBMiVAJTfBxkH1V3z6cpwHEN76pOCKKzN9oQeOUo8Ej8xC1JiheJSaKaw3cKoYqwOI8H7IdFkiJ1ES/FPF6aS+BIhVLz5ZPS1FhfauO0iDOPy6qjlQmeYlECIZb1y3eoUdXJZRGbUHhUT1UgmPsqcUJni/+hyEVbp7AaIjhbNAFd+VUkWmKQnnDLhCdumezwPeyYQWSXNdNdgCi/x2L1H6lz5nB0PpAVcoDwgHCDTDAuq47k7ZPJ3ja6d+9++eWX09eqM8siNpXwZH0SExmmrrwkhR3wVNxL0b5ld1xrymKqTsN01hCpR3aCLjNGC6tyd51PrE93tdZIiAmiSENMY5TsW38nJGG1eCnVMYfsxT8I6NOnj0cgAfTPpXIhLquOYW00xmpsXRIkoFadWQqxqYR3zz33SDoOOOAAaogjVJKnKtoxkVD8YGLRHHTxjEFgN9wj+CiY6ad4F5uW8qHnQE5vgvhnpDqmMUoW6WBBYyXkx5Q5TI7BVs1JPpkeEEB2QdFRtZCl5HBJ2dChQ60vBNinpTgeepybVtZlkwiP05cycBrYIQdT97BCdiPlw/EcIJLB8uXLVXVUuxLSfB5p1KhRvpwBsWMP9urVC6dwGbEITGD3RrlJbg5naBFEUpFbic2ySjuX7kY6IzW1N4piDnkIabISxQbvbQ85ICfqZU2qwAeIkeIojy1qeLwpoEmEJ0/xzbZLbL6W8xTqGBbu65AlwCZw3333mbPrrrtSanMqAT1Az8W5mqrLkd5VV11FG7p16+YtjQZ2zDisw0oYosvIKhFJMTweicpovMJL9fZMIyEicTDrSCgL7oZ/pgpipxCoEXHllVfeeuutLq1QOpQvPB6SbvpmDoTDpMIkZN84IiPIgrIX+GbsgEhEa4O8UV9bL4p2S+75QMmhlesBehPH7lQKr9koH2tBouL2owPHasVI9id8+gqbVIQE7jIBCrfpWaowevRontklbWOmWIFeOpQvPEnzTTfdpB63ew6tRqjzMT6Mw8QpeG3gtbDJHKwkbEkBz4njdIV9o9eA2nMUDDyexxm9RIP8tN+4RG+hUpTPLd/idRCgcli7di3VgReBr/Yg3bUgF6pyWLJkSdHkRtNLFp4qR3rpBE5S58uJUApQY3N6E9xmjQnplhqf2AQhPcxzzjlHUSERYII6ZFwczpJQmpxDTBOBcsTkypgvf84n85+chNJQzCYbBkS3mLgXeZYvMQEC0CU+bBFeBJRYEmQOntgesy6a2Wh6ycITEnz/unXr7FuCYNM1diadwXGKXGOOW1IYfliyAAcbN25kcKxk3rx5clT2IaDSdEu5WwmR+qsZcgb6xBNPkFMIxlORlzI4Rx9amnIWRPUfi085ZzhYdLGNI5WFwYuAF7Ul9QY99gmML72r6JGtpZcpPCqmr++Thg0bJgu39YerdSBji5jOQMX2uKw6UnBi09licGnCjjvuKEUkNo0o8Q8fvUtFxTLSnCyiypRJ6iDzdVk6hmqscJLcQ9ApXBgcK1y6dKkjBc08mRcxRPLSs2fPmGmkeYwPUgN4CwXMmjVr2rdvr3+tpKkxuRG3yhQeFePl+XqayxfJsmpsCPclbIymcg43KOvDa4qfFVvMZNY8Hm+sb8kZeilzl3fE3cqRdP/2t7+hyx2MCeyQ6iirHUrw3kQYliFOs0LSUpZ4OxcqhdG1oQF8ib3FCnYuWhN2XFYdBWmPO0WSbxOe3dp51ZmNI5YpPIbis3HBySQrnDx5co09mcl0chOYo0rA4REloLO5u/ye+K8nqa7ACBwhNqlEblruUmZI3rowuqx4F1405pAf/WC4VIEIeQLRkcOIu3YIl3zZyVFHHbVw4UIGFLditIEtGh+rFaoZ3y677EJ7sCWeLWUsTXi+08fr6flIDSoGUSOH1AzDRx+WvkEuwFk5lBHbuK9EzyLW1PLXK2EWnLO3ZO8W4XSflRx55JHsRrDUHE8z3YrajqEjylBMkAHJP4PLxMb+TGNhbI4emJbAfF9BLRKlElGwm0PGzjLVOVarnNNoSmnCE1QIT6q555572o20xVgElDr7GVKyRx55BBErix5BNwETKTK84SDwmOyM20gkbNMdCAAAEABJREFUBAkJkOZA2N8VV1xBMyiQS0CrevToEUUekYuLiKZRHU4YnkDakg2EiZ4Q6Ri15lHmz59vlDelW/Uj5QiPcuG+lMFnG3nOGjujwriQ/QxJqTApWEoQBCGaXuPxrbolQbclyQUZeNDoEhLAknA2cMZB80TiuDQqdWwMkkDuk5U9unrAERWkBvDJLJgfMio82GKNyVt1qxzhYbf8ol27dqI666HFNTYh+XYC4GPSHA7z9NNPF8yIUAboI9OtehABTEXBrdGnWMcrsNIm45IpJOGhEC1/IAuFBzBNKX7gxtdff92YA20UUTNHzF6GusiQ6bTIyudn79aD/z/h1bOKfEyzkd0ccsgh0gqhy2o+SeciQP0U4PLOO+/kYIUZbDUNqCgABDdlEJA6wR4UagIYK1e90KdYkHJAZsyYYQT8oc0kWaKQn4IdksBJUGK3YMzD26SsyicHaI7TksArRxuwlBXohBPdU045RfCLtBa9TihHeMKDDHPVqlWSCN4vJGFn/FKAUBGACMQhCViWa4hkqapLjEZpHFhWhJOmO46YNGmSWJXWkabC2b0REIOYlC5RAIliNCQBr2BNl7vttpsIx3MqLXr37s2MgONcIYCPhVeCpMaD1MU2eF1fh8I/I9YP5QjPhqik6C2b8G2xLewTEnLAdfgSt2hryJgXJTaPqGHrd5isX1ove1K30PfcgpJ1L6I3UTDIUGxb7zEu3QpQ1QUSIw/vYMscrA8PnFVE36sUCQuL+ZWjrg3xE62M6eqrr9aLr5zTCEoJwmNqXAeX4hu4HV3HGvtQCaglshO4UGEcRXVsrAfsxKkFTdJwqep+JUrWZwFvvvkmpEOHDkoO8wVdlwkUPHx+uoSIlBMmTIDkjBIFcIN77LEHpAgID3NotsxO4c/ci2ZuFb0E4TEmnSRhJpwSq6qxA4WEnmR2gjBJH3mwLLERuCwOB/Ws33rrraKGi0Ol7MpcmbN+FIGN4CEB6E4tAk+jkyC4W6I1JAuiBvXNUnI462Rt3MCzzz6LVxp+uQmNuyxBeHamzcFnSpo5hxr74KPovs5ydk6XLl3ERYtkiVuL85BsjkdicPhb9HgEm2zSKLnlt83XjzUmYCXyw3QZSKSmlR6SJfm0mFM0Sko7duxoA3w1r1s0bavoJQhPCDnwwAM5HzaUC/65rZDThg0btEiydIbiYBqF8zE2Ahi9LqWujYS29uNMJDeBjarHEaU2HAAkwZlnnpnwQGRkEAZUKT9xsbbzkGSKC5xnp06dvFRxZak6oV7hYdz69eu7detGhMJe7vtzm3MgQOl8Z5b+6KOPsjyUnO6jNBAoPlCE1J5POWiYOdm/5exSP8zIMjTKIQnklgkPBOsheqRhrPAENPLwww9Pl5WI4BJEjqFz585ZLx30Roz1Cg/feXM6JQvw+i3uKaaZmUANG+FEXiqY+0h5Xbq7RYSj5jBJjkHUnpyCManIG9NkSWDgObfBwwc9jaF2XEXW8cZdJwz77bdf4FXHiAteTYdo+RYZVXWRHLFe4bEkOmtRmZsxPg/y3+DfF1S+kiNxk8/hix5//HGsVDM5PRBgCCbu1hgliuJNtq1VdTKdSH+QJEr1NI0dBL569eqs3jCmoKeRpsJ9ci5sI3KDLBJSAyzORQt7DDfbH6/xSO1b9QqP26TF7EmR4E1SYWMROBYpki4ZzJkzxyh00U3dyCuvvFIoddjt5KhIT71OA0wHUn5R9FJ0j9MJTIfTEm1MSCUoMLJEi2cvFaMRm+lfLJW968hQdzBLqcTluiE2u80tXjm5IZR6hUebJOhUkufc4vvoZtGmQxOdG+guyqRnz54tuTDeeOON8lhVFwlVPsvlMrvwukVvl4hqgqS7zucSHgj9C0TgjPovLkXxQGJUoYLAq47ZZ6tOsH8O0yjhbIhTqbpIlliv8KxFmygjt0mQpIhSBOHxq95VBQedHTNiH0kbjPptsn+9RHUIX8o7xTQjXPdShukRl5WATUR+zDHHRLwxQS1RWWVnQ514ZlqARCyQyrHS8jjSLcoDl4hNvu0D+arKZbeWUoLw8C5kRvXSB9hlDuyMuzAC8mYxgBMDEDbEublVFWRofB0pyrNjghcxSg8W5XiCnANYxwIx3yguDhkyxFLwLKQk02rbbbddupXz8Mkr4jvHbpreqTUD9OR45sB5fq4igLpo1EXJSOT6cx4X+z1eP5QjvNw+7PgnFT/Wc+qpp/qSsWPH8o36h0ZODOJEwgqaZLokkBoQrA/JyR4VTEkh0lM4yyKxMhkc/XBKZUfxeJoZSEpMLrroIooYRGN6HA74fCNg0MQAkeWyY+09QDz8hD6LYlfaqZEU0LVrVzqRciJPlQglCA8rcxsStPSQEuhBAx5MPuI8gcxu3vxDGTBgQP/+/aUnVlCEYYcMxREaK8SjAMLwCj7ZHOCWOeoKOH03ZkGOipVeF0TWb3FWePzxxwclN1qcxwuiQiUQo0gZEoIHpFJEDA4KFdFXkzEBH6LhfuGFF36t4oeoUR6P8JyQykoDsRFQgvAkWvEncziW0Fw6K+lPIBEAZKMitEVIAjMD0AN8J45IgjSTAvbaay/SGjx48B133CHs0es4jjCfnIwJSELFbfGgMAspj0MDMSYolaOWccxnOtHnNIeupBjsEkg1ZfkQwHkYc8DstCByxNwlTRJfkgXn7jbisgTh6Ttw4lw5pxRSLNoH5spZiu4W0cUe0mJqVJhac5WCSkzO+cxsj4br5qhNjplVR3lmOnqlH6F5ZjpTFYMhCUaOHBl3Ky0y5lDcQGqMUjBvlNnhg7HGzAbeqld4NqFIJzPb8kpSNBYBN7i13l9SkF2NffC9xx57LKJb7du3hwRwpwQcOLHJQilTXBaNt99+O/cQd1O9wexy/5yD1cJnct05i4xnGzhyJCoiIdBYwxk0cDXT6hWe9MkqtJI2QWr7BMk3YZvWcPjYxz4m3Yj58jdxhX6EkNQA3hu3jGF2WMNuahdkJgM2JGhBAE8Y4oFLYsORwoGQmVbjAHIWaULA+973Pi4x8KKR5VF0L4omS9G0htPrFR4/jl9Uktv0Vq7fWASNCNRSSkHRgpjId0Fk/0FxMOYyQEPcTLhcqah4cDcBVaMK6VJIC1w3JzQjLqX+QmbgHtG3C7xyZEnBgcpbWYoWqFNPgcaYpTcOr1d4orQjMX6AzRFhiupVd2PTHGyypKpzKomUgzFhIs9sDCFRmhTwvDfkyqPWDnKxuPnnnntuaACKpnY8xRaT80SX78iPIMCrL730UkgR7L333gRTdBfdakYVOm9BibOah944qFd4tsIPiDfKGt7AN9TYR/CrtnVWPi5jZEw4LhQlr0WiKTm0LImyEnVk5eOVFOvIaYMucF5xxRVw4glbpFusHEUBmrbqkdrRjtbGn5nzYFWg4uiihpiqsnSI5rJOqFd4Xi+BFCQOO+ywWbNmJWtArwoCw+677171VlXi9OnTremD1VIklOaoHOhNXI4YMQLCgLaYoSxZsuTkk09OVSANoA1CkcclL5TAycaUKVPOOuustWvX6syhg+uvvz77apRK0DMSESvpiSLVkq+p2RmfbXCz6VajkRKE54SFx/Cp9mQfNNdYBCpcPYiiuzk6V3PooYciSiKyio+onEcH5CpQMRoydlkEfIOegK1mWSwjjacscvfdd3t2zJgxKNSCO3EJSC4bBVEqwSdvMeCRLuF16dJFiGGmlYs0glKC8Ahj6dKlvj9ez30FUnUcPXo01le9VUm0FLOQE2If/5YmaFGix+XChQvx+rzzzovLylEuc9lll6n6ZTrpLlYKkP369QvK5MmTmZ0W2j777BMUI16fccYZXm2yoEs/EKuCGlETp+qtIPpkOqFHwdb1gMwPep1jCcITGJ599lnJCJ+g0y8+1diTipuS+pgac9KtU045BVN4OUHo4osvDjopZvtYkm8cB3E3N3rcIVzO6VlNx8fxU0wWTTl8Vp5tofkQjpq5Y/e0adPEV4Eq5leO5tChSnqiaBIxZccXRDh16lQOIN2qBylBeF6vTUWt7Il3kkdxI4hFMHHiRA2woruJrkUC11LRI5UcaoG6BGzXmIAqqAWrRjttbu3p1KIkdbb1zjvvSFk5+bQCP0a6d955Z1C4EH24Ll26cLBM3xfJRcUFl4TE/mwsC2rEPn36OMFAhGdBGA415ZwsbhEipBBY5LJ+KEd4CiCcsicmSLkis/KdzqYrYeDAgdwRRxSQnSAiMov4KmZnglRINohxLAwdg7p37w7JQtWaidOTd6RpwpvQmLWtdGvu3Lk4jq0owjYPrA8H51e10UMt4u3qExURBwP4UkkHj01TdSp0nOGeyoLsLC71E+xHZsegmXjVDcfMrRrLEZ5mMedGbBjh9QzRSJ3po05xDgRtvFBRMQuQvct2g3Ee542lgsyOKVgcBe+uvPLK4KbLAMl31oyCSAZezUW7xCw6QeoWdFkJGihOCoVG9m0DLMNLncryq0ke559/vgfFRSGQMwAisSDqkoY5bHIJrwTKR8y8ujlUlkI4CUnLWrMeKEd4VAmPeBgfb+RGYk/JZcVlGnW5HJ6ly6oIf/jQQw/RWZOFKHOwLOwDnkAKDtIlhI4TA0bDWf/48ePxDl4DhEYvoiu+QmRi61kVYbK0rehxHuL+++8vuotuNeOaNWucJKtZU56MWCeUIzyqRH99PE9lxGJcqLEzYhBOqGSNOepotstcrGmaeBNcgGfBu0CiaGKxmNB3NqHzkvLSNCeHkBwH4EEy0F3L2TFdvOGGG3KPpEufyWF6XaJUIipLZk2BVqxY4aMglXMaRylHeN7N2lKHnqOTqiHWAA42HcdUncYFERubC+8nLBFk1ZlZohMA25Cb6HXVznvjKUGImZo/b968VDnErRj5xjDiuMyNVNaLcsTsJemSlvJA1vPkk0/6iuzdOvHShBfqL2OmxVReNh+JVtH+dDQ4EGGsaAK6+iz+PRBmR5AotYH1UBqnfRiKZbUnu6slxgGIsubnDM5dq5GrEAivCjyHpuDMmTOr3g2i/fDAShHC48NF+qCXMpYmPLthSaNGjaLvMk9W0rt3b8QiYB+Ck28rmoDObbI8iADJM0Nqg/k0RmJZe1q6qzbXdqnqjdkKdycEpMmVSK9evbboM7VbaQb7s6A8jrAr12k0pUzhqWaUCvI0mTQvX5Up2Y3K0Cr/JlV2QsKVIgkvQryRixNN6U3RnBydn6RqWSJ9kiURmxw49CZ7N4fbfI1waLKyh9lRZSUKF6IIaYgKerCBUKbwcE31rYjmiGTGLmu7eNxZtmyZSnaLe91i0mEFEcUo9zM2AjhJB0AnnngiRVFWbnEFzlkKWiNVUf8xNUWL7oysR8pKhP932ZL+r0zh2RKxUX+Nc1GKKfhCCHoRcHGiY9HdoOOCU8DAa4zYpJhriGpjJZCqAJvk1nSfd9llF1ZbQxi5V5PE2LFjc8TsJVYofO+9916pnOSLS7CXz98AABAASURBVM/eLQUvWXh4x5KYnR0b7f7yyy+vsVGRj/6ScY05Gjc7ZP7Tk0UzVXuyj6K7QSczOQjzAn379lXbBWCuCbTEkbrMszZ4EY9isjNVM8Uz4EFgA4Kupags4SlC5E2KXYplDnq5ULLwbI4k+Hfs9gF2L2OEoEssxQAthgBFFaC87uolSvED3A3EOp4CDgQa4jZl7TI684vAZiwlB5H6A0ZmpDpp/oABAyicDngOWCQIolbL4MGDdWR0bYIi5yIzkrMBfjKEJ3Fr166dLq5bzrOcwgsi6UVlIeULT81AMWVxknu79w3R86WAmh2kFSAFB0QlR4VEg40U3TUCvI6P1L4R9gNv3OjcQDxTw9R+nLeXU8jmcyAKgiAK6jamXQcJihEOSBFwjyFIgVNEYHOTJk0iwtqvbtzd8oVnH1yTVoU+k8AwYcIEoxIHnZP0STlA9M1qdolf9haz8AhQThkbDXjNboAVmAUHAKkEb9F0njmzVtHmKd7SPgkPXgQ333yz9MdBUnw43a1T+Ype1CTCs1cKKBGnetyLvEAgxJ2iTaDTX4li/RrKyDBObJPx06GePXsyOJvxChvgviBVQdGmMZT1olWnWeraa6+Npk/VCWKBSG/aoEGDZCtqfyKsOrN+YpMIz7aITS7A+ymGRowY4fSEz0SvAfyndLFywhYZ6hECY2GYhbOqNLGNoxPeBDZ3E/DhvHe6zCLClT5IllKJO22gi7k1s9PEaSqrsJNkqd95FFqbnVAu3lTCs8shQ4ZcddVVzz//PNUjReL08ehFwH86P3NempuwYMECsskR41JNrX6ysqSOhWEWh6Z8jLu5Ub3x5uZ/OydHd8ko9T6EXngRSDJ53XC/Vee4K7Iyet1BIpTaiOgygKqTSyE2ofCkiHYvJXOCZa8sQ8+FbsKLgLeRNeRkLBAiVj6iPpPx87eknqwTBytnBkUuSpMCz40sXm6VI2YvpcSasfxwlpjDx4wZ45OHDRvG2VDWzp07643l5pR7WU145b2BzUmgaWtknrRSDl274pG2EUBuzuLFi7Ob0lBWgXDLlR7M6zyenZxw5/sUKF0mRAojSk2fPj1RKhHNBAVMyqEqJ3ic9Sv2lXdPP/00l8MKxf7KmSVSmlZ4Ntq/f/+lS5cyQbWRWljnU/YlZ3OrCDjA4cOHZ2WAcWkyDXAcwUYTJYtwsHvttVeWknCtV4kGG/J2YH2eEFxzzTXSCnVYVNwSfSB1AvwEUJ6yb+vImdmoQggQpwmIQHnDdbO2o48+mp9koI888ggrdKtJocmFR/vEknvuuceBuA+WUMjIp0yZgnc+DCt9uTiXBaLCyjlz5rhlDtD+NwJlE1cpqolSVqPvixYtEmMSXHLJJcJeWg3dBAAhcg6Z6tAMMHjwYCkS4OVWrVqlE3T22WcTEtvlJ+Q7rJ/DN/O0004LXdltt91kXmInkI94ypaI1nzJre866KCDHAVbWTnhVlNDkwvPB1BGPRd8UTPgFN/CTd13333UX6zCTX0NIFsB2ITFJOTM4bDDDgsZsxhiY1UWCd/VsWPHfffdV4ay//77s9QEDEVyS04B6CYAiIrTGPQ0ep0claisbLWAuOTAb7rpJoZOEjy/nq0tGRPQIZK74IILpJfPPfccsXEzTBniq5sBmkN4PkM8iD++QWF1MXCBFqPQbixgmuAXm3/SEwmIYMaAhg4dSvc9DliGRUJyLiESlnPOOQeeBTJmlFlK4F7kVuBpFO1IS6KRKFmEHowbN47gvStLD9yzYkFITjuCR+UtOQzRISY0w9hMwvMlkj1usEePHj6b/AQPjXwUbHW3KijUsC9ukSgzDTxG0j344IPDNINiZKM8GyQHKr+1a9fmiGq7N954g6Lk6C7tirqQDbwqaHqxMIUKycmihYNNmzapjqpObiJi8wnPB4jqYg/5YdnAgQOxhiFqpIn/7laFnMByc8iPQ8sRPZKTqAkdOnTQQIEkoEMCJMtLlIRQLL1ZNldVrhwjJ+lbZCgeYXNnnHGGL+L5BXiUZoNmFZ6vEj/o7JFHHvniiy8qG8QPJ2pcjSTF3a0FLlfdLTnMPug0uPIvAziryhV5ksyqtZ0cUqNOmya7ZsLdlQ2J2WoVnl8lRwXlL+J0mtNsSHMLz4fR2fijWmKGeENhOR85HreGNSYkYBwCmIwUgijB0W0iKob1X5t/nBsN0AhGRHAJ3GUclhK0mAVgSSYIn4G7ZOsmOK+AA5cB3Lj9EM9FF10kmwUe9GpgJzTMXfsU3mReAoGkae+99/YVzWxz9gOaWXje+C9QV6kW5Jm8E7OjuRS5U6dOeCd/+9eMzf8Tk3REyViBiMBqsUzVgVm8payH1sv1ZaF4iuISyBsPOOAArswxE+bqe5GlQNi1a1e2Eoh1pk6dKkqxSGBx+mEn9mAnHKw1hU+N0L9t/o9IkTQrp2ESS+9SP8icaYmqgOw93iLQMsLzqTyPym/dunUa/7g8aNAg3Jdq4v6rr77KRMyRfmqjyO/dcil/EbpUY1wuVkr35fRAcHLgqWUMB8IYybFmT+l3GIlfywNC3hy1peT0btGJgJUrVyrROFtrKh6E0gB3nSozRAIjXY8TJxlToN69e4vWchartRS0mPB8MFczcuRIbKXC8n5hgylgkC4MOmHwhKblgESJlj3hKUcad3F5++23T0awfv16ff24ZeRLPQUBfKnuGj2AAyJxiMNYpYtpDjrgrrmBBx98UJNPLah8FCb5fOD0UQTlNk1rQWhJ4cVnU15J3QMPPMBidLCU8LqCEjk1E4kuWrSIqGJmGhVe7IaJAJ6W7N0idY4x5McuhShE4C5LhQCSY+VhfCZQF32shQsXsld7MCGAsC1LPNwA78qRarmJf6RLXVgwQ+R+Y3ILji0vPB/PhRKeCKexIp6pIrhKXXwi7N69OyuUmktVmILJCfjYvn37MgLcxFl3IQp5qYc5mE5sEELSDYCwYzmLOayNQsg+FCpSDx7SXYAuPVHMsDYdL11sYmPQMUH+qWNHxiKfya0BWoXwMIILDX6tWbNGWiEIhQhJhSFKHyQmTEEzkxQlIB4BIhDj08fiQtXU6MwXHbASjIaQMRwC4m5wn34wVkZMumTJ1KgIsTl8UEJwAOpFeqO3p6UgsRImKRY9s04rgdYivGAHX0RamC7FOO6443BWWsinOWRhBJq/jGnAgAFEpa+B3QyFH8N9/ReS4C2tI/4ZK8GcIGrFMXSSZqPszFv4T/nkK6+8QmYO5MjPe63MLsnVBghVqIvHW8/YuoQXfKHdggo15xK7devGv0kFGQEh8aXSdC1mHQ3sxlNyJWwykHfIL9ilsCe2uRsAJwByIiHyDsGvXr2aL5U3MqwnnniC+epBz58/n8xYvL6BOp2WSFWkxKJylBOxvdYztkbhBXfUgqyQKxOZlMzyeH6MJECvXr3wV37I2uSBnCp59+nTh+PFfSJRuTugCIALWkQix5FVyomsTyQ8IWumGbvvvju6VygK5TLirmLOXZpBbPy5+a0TWq/wgl9yTpY0bdo0fUgCU9KJW5IR6QkhaQQTpHO1yZMns1SWt0UQ/1gY/6ybzJoVdpZVBliZ8QmEnKqlNARap7UFW2Js7cKLXVJ/IUfOIj5xm3wmy2CLotFtt91mDqaznoaAnLZz5848rWJfAikNmTVrFveoJuFU+/Xrx5FasE1A2xBeYuVOO+3EnTIa3Q28Jk5uUPLCdJQN0hkdGSLkD9krHwgg559/PnqA+MdnOvWWQ9ID67A/msHEqUh6UZtA2pjwsjzFbs5NWCIeFeHMmTPZpeLMqYVWtbxRQwRIYTRRpSesbcGCBYIcfys6sjZ6kF2wzeEtLzwJ+l82/yA6wm+//XYjmMhohCh2KZgRqvyFYALgPCGiu+aY2Yj1W+cjLSk83S9d6Y4dOzrec9IN9J1ZT+vkVCvcVYsJT9dfEOLKlF8Cj0KNA2yFDGrNW2oZ4fGN8be59Rt1MbTnRS9VnQJAx6s186tV7a1lhOfELoTkSF3rUqjDFGGJCQpR8G3QEA60jPDIySGL/RGhbF6okxzKWpig5AKdRLVOuNaAcePGudT4ECYhLqWXAEWaY34WnnrqKV1Qxh1E0zwS6xg969IEAEEJCDo8nlK5e1AHR3fmsccecwSIjugRYBsuvQIeD9o8SjNDywjPR6rMHMFAAnSTnbQRYVw6uGGOzmMVbeq5HXfcUVfFpSNWfRDHCE4epI76I7pZmBhPGclS6e0k3RGES6ArZil8t5TWqKUUFVrYynx3g37rrbeq/NAV7IhUp0ePHhAdTuolNmvFkZ/q3rJaPCgelLjSNjtfvny5x81vZmgx4fnstWvXKsI07+ObsQkjyE+vksAchJKNWwceeKBDnEsvvVRzhFMlP0QxUq2mKpfyYChKgO4XnbBUiAHHNcwspQw34eCDD7aU8lyR5wTfCkHXG0NBB6yZ6uigespbFIXqep1rPTN1SMz3Cj0B8vMVjiDs0y3rNzO0mPD4GYWXFsmUKVPwN322dvCGDRuwFUUbzBiAjzgVuHH9+vV8F8mR36677ooSwBk6ToKTjdErJESQBMzUUmQQyW16RdC9Qt5rsmNbY4AmDiQ2ab6egDMKJY1etqc4AHdbBFpGeLRbbffCCy/4ZsZEx50ewAGmMBdIbRg6dCjf5TzP6XZinwjkKQJjGS+99JLg55JzMzYQCIOPzU3u1KkTCms2OuLwOvJjmg4IuVD+Y4cG/Esjni0dWkZ4shLnO+nv/viqZD3OSN1FqQ38rTKDk9QPi5lErg3GK3KY/B6iu8atApLu2rWrR8Q/Y4DDP4iTeiPhhXTFRVt1BCFh9pRbzQ8tIzy67GRVKuFkgKMDyU2p9uSiGMEICBiyZs0aaQgEQJgUZNOmTZFx9O7dW+xBcRjL1DhJLpdZMD4RFMUtwEsbWUn6w0guQbyC3ateXAK7Oumkk3784x9LI/kGzhlF2Lt4879QLmmyiG2wb4WNgB0W6cHmhxYTnrNTLHYO7lgHYAFjwhoBKbjgDE+GaY5LTpK+E6cTdjWGI3LM1bp0LC5TkDtI6xmcMMYUzNd9hpvmPNYlATz66KOWat++vSyXjSICdBaGLo1kSUSCyCtKlwA7dhxhQaspGEjLfF7dIiab6dWyGJIObUNpZmgZ4fEzPhsQ3jubfxDJyz6Z/6yB9I+ozAHMEU895TAIEUgCscwcqaZnRU1EM5kdDpoGR3Hc41J64jLAUsSACLL0WBARWNk6RMW2PMUVezu6+dZEMdkloGrmNMTPm1w6lCw8yuubORzVLsRl6Ttu/gU5T56Z4w2AL1myRD1Txk7qWqM04UkcVMeOCCSBHI6KGOIS0afWtceWfpgDHzhwoEOPAPW7RgFzb+l9vasc4YkBRxxxxMMPPyywv/zyyxMnThTVFUM+D9GtlDigtDngQhV5Ylvs3HdxnhxmXLbgWILwFG2Rmvu8IUOGCBgiuTAgMKD4NslIv36C4HQ/AAAFlElEQVT9ZBzwNgrbbbddhD37d/RhbA1Qr/C4/sjofMxxxx2XcgGXgCEagSRN6ggJkDcGEiO5ooBAsiNiQMyMMSimxWWMLgPi0hjTjPAAE1zWgJjWwNE6sWCaH5foIBEh6AARuCwL6hWeZC/VwoJBblv6kCqhIKqlApHFSA5lNHFp5JRQdCsgFtTehOtiCJY6wnFLmmAm8P0MHdEEHEGRUPDbSkagTy2t9wp0Hts0S8W76JlHUKypAFCfuOUSQADlM8eDDQRb1XH1uIrTrjxl/y6Bvp1LwC1ddtllVtahNU6YMAGxLKhXeNl9bL/99tlLOBeaWifBUEQBQ5WmkIoPRsFH+c6CBQsgimu5gHbioEGDdBp1ik3G6xkzZpgJ8EWbmDycLXBlMkB1Hq7JksaPH3/22Wc7x1FWe50UX7vEs7In63Pm+EghLrnkEiMWqyyplPWVejRm48aNajivaCBo7KkmPe5Ua/jw4Z7SItAq69mz5+GHH+6SSulZ9+rVSzlhAzoyWqPoZUGZwsOv3LaEikQhSLg5Ws/KZ2aBgyiAwAAxU3x8x1aFWsxHZ7uAYKK4HjZsGC4QW0y47bbbiFP6J8py2uRkcc4gvLQ5JlsEne126dJFZ0cOrEAk2m7duuG1uzo+3bt3v+WWW9q1a2c/DQcKoTMOaAx9sgFnQ46rrODreAjdVwI2DVAR6uhWWVCv8HAHZ2M3+iOBpNH5wLp16+IynCq2als4b0MM/kI0DI2+Vl1hQtaCCZswVB26wCtWrFA7OhhyghMOkzi1SDyLa0ZAqLGfhQsXujTB61iqNhgDlQmbgK7cNr755puvv/46BOgAMBcjfKuANujv0AD6YXuQ2H+cTlCptBpLbV3CszmRJvbHpISfwGNcvHixVAUu7aTsOM7DOLqMD6OtKO4CGSnpCh5wroYzhAB0I+dpFMyEEH214DiRs2yHq27BjQHBOzx1qQXqFXJ9Wm8nZ555pkDlKbcCWF4gjRu5QZshErHACqeffro+bYcOHeChJe7CmwhqW16DXnrDDTeEsuMONef6BDMsY0limCW0/0U4iJO20047TYeXV4xENBmfu1zWqaeeKnrB8Tr0wGoEgDteIXoRCReHaA7AoHgFJ+wSeG/UlDQgLo1g1KhR1nSALsh5EQqAYK5F4LXBNCeIMSe9PS5FSggn7Bs1zb0iFEKoQ8eEpIjCHteKaBRieQV4PVCC8Lia2bNnK13tAxMFEkGLY9x3331RJAVqdt7VZ8johASOxWUEhgEDBnCMc+fOJXiOUfQSJMgJTg9EKd8pkSEP8cNqRGUdrpVFTt/8jyzKEfhVjpHVssurr76ajFm2NqnH8UvD2iMkJKewMv5aB9AwLteLUCwVuoKeA9MYE4dBKnGLg+EDrIn73mjPtmca+w4mxDROkrK6S01N41Ft1YdTr9tvv92JhygQMxs9liA877YnJbmIYrvXXHONCsFZK47wKtrNYrU5zmK050nUNMrr25wJDB48OLjmFuD9AKJbJL1s2TLSogrmMNlnnnnGScKqVavMBPQAI0Q7Ki/cQozxp05EL29cuXIlWQpFEJe2MWnSJCdHtM2lvdEb6wDWbHuIlWCylY899ljT7Ao4o3cKgehDDjjgAHRaInx6VheN5/BpcCBVMYdu2RiQVUltqJGTDYyiXubUA+UIL3ZAhLZLWoBjlBTYaNwyuuRbTPBt+AgRBY2+AT0ARRBFhBiDaHTpEZKzjssAmh7r469FvJGovAVbTQOeiplGl8AKej0QYFp6BSLPjFgVrGmCRSwIPOXVvgIEHSV2YqRqtprWwRNzbMz2rOClbnmXR2wbXg+UKbx69rHt2UZwYJvwGsG01vLINuG1Fkk0Yh/bhNcIprWWR7YJr7VIohH7aDHhNWKv2x7JceD/AAAA//+rgl3vAAAABklEQVQDAGcZe5gxe4dgAAAAAElFTkSuQmCC" alt="Stratton Oakmont Logo" style="width:100%;height:100%;object-fit:contain;background:white;border-radius:50%;">
+    </div>
+    <div class="nav-brand">
+      Stratton Oakmont
+      <span>Inc.</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Servicos</a></li>
+    <li><a href="#porque">Diferenciais</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#contato" class="nav-cta">Falar com Especialista</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <p class="hero-eyebrow">Stratton Oakmont, Inc. — Presenca Digital de Elite</p>
+  <h1 class="hero-title">
+    Seu negocio merece<br><em>uma vitrine</em><br>a altura do que ele e
+  </h1>
+  <p class="hero-title-sub">Sites que vendem. Trafego que converte.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    Construimos presencas digitais que nao apenas impressionam — elas convertem visitantes em clientes, e clientes em evangelistas da sua marca. Cada projeto e tratado como uma obra estrategica, nao um produto de prateleira.
+  </p>
+  <div class="hero-actions">
+    <a href="#servicos" class="btn-primary">Conhecer Nossos Servicos</a>
+    <a href="#contato" class="btn-secondary">Falar com Especialista</a>
+  </div>
+</section>
+
+<!-- Stats -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-number" data-target="180">0</span>
+      <span class="stat-label">Projetos Entregues</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="94">0</span>
+      <span class="stat-label">Taxa de Retencao de Clientes</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="3">0</span>
+      <span class="stat-label">Anos de Mercado</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" data-target="12">0</span>
+      <span class="stat-label">Vezes de ROI Medio em Trafego</span>
+    </div>
+  </div>
+</section>
+
+<!-- Servicos -->
+<section id="servicos">
+  <div class="servicos-inner">
+    <div class="servicos-header">
+      <span class="section-eyebrow">O que entregamos</span>
+      <h2 class="section-title">Solucoes digitais que <em>trabalham</em><br>enquanto voce dorme</h2>
+      <p class="section-desc">Da concepcao ao resultado mensuravel. Nao vendemos pixels — entregamos performance.</p>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico-card">
+        <span class="servico-number">01</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3 class="servico-title">Sites de Alta Conversao</h3>
+        <p class="servico-desc">Desenvolvemos websites com arquitetura estrategica de vendas. Cada elemento e posicionado para guiar o visitante a uma unica acao: escolher voce.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+      <div class="servico-card">
+        <span class="servico-number">02</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3 class="servico-title">Trafego Pago Estrategico</h3>
+        <p class="servico-desc">Gerenciamos campanhas no Google Ads e Meta Ads com foco exclusivo em retorno sobre investimento. Cada real investido deve trazer mais de volta.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+      <div class="servico-card">
+        <span class="servico-number">03</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+        </div>
+        <h3 class="servico-title">Landing Pages de Performance</h3>
+        <p class="servico-desc">Paginas otimizadas para um unico objetivo: converter. Desenvolvidas com testes A/B e copywriting persuasivo que fala direto com seu publico.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+      <div class="servico-card">
+        <span class="servico-number">04</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+        </div>
+        <h3 class="servico-title">SEO e Visibilidade Organica</h3>
+        <p class="servico-desc">Posicionamos sua marca no topo dos resultados de busca. Autoridade construida com consistencia gera trafego que nao depende de orcamento mensal.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+      <div class="servico-card">
+        <span class="servico-number">05</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 class="servico-title">Automacao de Funis de Venda</h3>
+        <p class="servico-desc">Criamos jornadas automatizadas que nutrem leads, qualificam prospects e entregam clientes prontos para comprar, sem intervencao manual constante.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+      <div class="servico-card">
+        <span class="servico-number">06</span>
+        <div class="servico-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="servico-title">Consultoria em Presenca Digital</h3>
+        <p class="servico-desc">Analisamos seu ecossistema digital atual e entregamos um plano de acao claro, com prioridades e metricas realistas para os proximos 90 dias.</p>
+        <a href="#contato" class="servico-link">Solicitar proposta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Por que nos -->
+<section id="porque">
+  <div class="porque-inner">
+    <div class="porque-visual">
+      <div class="porque-ring ring-3"></div>
+      <div class="porque-ring ring-2"></div>
+      <div class="porque-ring ring-1"></div>
+      <div class="porque-center">
+        <span class="porque-center-num">100</span>
+        <span class="porque-center-label">% dedicado</span>
+      </div>
+    </div>
+    <div class="porque-content">
+      <span class="section-eyebrow">Por que a Stratton Oakmont</span>
+      <h2 class="section-title">Nao trabalhamos com <em>promessas.</em><br>Trabalhamos com resultados.</h2>
+      <ul class="razoes-list">
+        <li class="razao-item">
+          <div class="razao-bullet">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <h4 class="razao-title">Estrategia antes do codigo</h4>
+            <p class="razao-desc">Cada projeto comeca com uma analise profunda do seu negocio, concorrentes e publico. Nao iniciamos nenhuma linha de desenvolvimento sem antes ter a estrategia validada.</p>
+          </div>
+        </li>
+        <li class="razao-item">
+          <div class="razao-bullet">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4 class="razao-title">Transparencia total no investimento</h4>
+            <p class="razao-desc">Voce sabe exatamente onde cada centavo e alocado. Relatorios semanais detalhados, sem linguagem tecnica desnecessaria, direto ao ponto.</p>
+          </div>
+        </li>
+        <li class="razao-item">
+          <div class="razao-bullet">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div>
+            <h4 class="razao-title">Suporte pos-entrega incluso</h4>
+            <p class="razao-desc">Nao desaparecemos apos a entrega. Acompanhamos os primeiros 30 dias ativamente para garantir que os resultados projetados estao sendo alcancados.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Processo -->
+<section id="processo">
+  <div class="processo-inner">
+    <div class="processo-header">
+      <span class="section-eyebrow">Como trabalhamos</span>
+      <h2 class="section-title">Um processo <em>previsivel</em><br>para resultados consistentes</h2>
+      <p class="section-desc">Nao existe magia — existe metodo. E o nosso foi refinado em mais de 180 projetos entregues.</p>
+    </div>
+    <div class="processo-steps">
+      <div class="passo">
+        <div class="passo-num">01</div>
+        <div class="passo-content">
+          <h3 class="passo-title">Diagnostico e Briefing Estrategico</h3>
+          <p class="passo-desc">Realizamos uma sessao de imersao para mapear seu negocio, objetivos, publico e diferenciais competitivos. Sem atalhos: esse e o alicerce de tudo que vira depois.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">02</div>
+        <div class="passo-content">
+          <h3 class="passo-title">Proposta e Validacao de Estrategia</h3>
+          <p class="passo-desc">Apresentamos um plano detalhado com escopo, cronograma, metricas de sucesso e investimento. Voce aprova antes de qualquer execucao comecar.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">03</div>
+        <div class="passo-content">
+          <h3 class="passo-title">Desenvolvimento e Producao</h3>
+          <p class="passo-desc">Nossa equipe trabalha com ciclos de feedback curtos. Voce acompanha o progresso em tempo real e tem visibilidade total sobre cada etapa da construcao.</p>
+        </div>
+      </div>
+      <div class="passo">
+        <div class="passo-num">04</div>
+        <div class="passo-content">
+          <h3 class="passo-title">Lancamento e Otimizacao Continua</h3>
+          <p class="passo-desc">Apos o lancamento, entramos em modo de otimizacao ativa. Analisamos dados reais, fazemos ajustes precisos e escalamos o que esta funcionando.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Depoimentos -->
+<section id="depoimentos">
+  <div class="depoimentos-inner">
+    <div class="depoimentos-header">
+      <span class="section-eyebrow">O que dizem nossos clientes</span>
+      <h2 class="section-title">Resultados que <em>falam</em><br>por si mesmos</h2>
+    </div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="depo-text">Triplicamos o faturamento online em quatro meses. O que me surpreendeu nao foi apenas o resultado — foi a clareza com que toda a estrategia foi explicada e executada. Profissionalismo raro.</p>
+        <div class="depo-stars">
+          <span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span>
+        </div>
+        <div class="depo-author">
+          <div class="depo-avatar">R</div>
+          <div>
+            <p class="depo-name">Ricardo Fontana</p>
+            <p class="depo-role">CEO, Fontana Imoveis</p>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="depo-text">Investimos em trafego pago com outros tres fornecedores antes da Stratton Oakmont. Nenhum entregou o que eles entregaram no primeiro mes. O ROI foi de 9x. Sem exagero.</p>
+        <div class="depo-stars">
+          <span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span>
+        </div>
+        <div class="depo-author">
+          <div class="depo-avatar">C</div>
+          <div>
+            <p class="depo-name">Claudia Brenner</p>
+            <p class="depo-role">Diretora Comercial, CB Clinicas</p>
+          </div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <span class="depo-quote-mark">"</span>
+        <p class="depo-text">O site que eles desenvolveram para nos nao parece um site — parece uma extensao da nossa marca fisica. Os clientes chegam ao nosso showroom ja convencidos. Isso tem valor imensuravel.</p>
+        <div class="depo-stars">
+          <span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span><span class="star">*</span>
+        </div>
+        <div class="depo-author">
+          <div class="depo-avatar">M</div>
+          <div>
+            <p class="depo-name">Marcelo Tajiri</p>
+            <p class="depo-role">Socio, Tajiri & Associados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <span class="section-eyebrow">O proximo passo e simples</span>
+    <h2 class="cta-title">Sua presenca digital<br>pode ser <em>extraordinaria.</em><br>Depende de quando voce decide.</h2>
+    <p class="cta-sub">Oferecemos uma conversa estrategica gratuita de 30 minutos. Sem compromisso, sem pitch agressivo. Apenas uma analise honesta do que e possivel para o seu negocio.</p>
+    <div class="cta-actions">
+      <a href="#contato" class="btn-primary">Agendar Conversa Gratuita</a>
+      <a href="#servicos" class="btn-secondary">Ver Nossos Servicos</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contato / Mapa -->
+<section id="contato">
+  <div class="contato-inner">
+    <div class="contato-info">
+      <span class="section-eyebrow">Onde estamos</span>
+      <h2 class="section-title">Vamos <em>conversar</em></h2>
+      <p class="section-desc">Atendemos empresas em todo o Brasil. Mas temos uma casa — e voce e sempre bem-vindo.</p>
+      <div class="contato-details">
+        <div class="contato-detail">
+          <div class="contato-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <p class="contato-detail-label">Endereco</p>
+            <p class="contato-detail-value">R. Giliardi Igor de Mira, 25<br>Itinga, Araquari — SC<br>CEP 89245-000</p>
+          </div>
+        </div>
+        <div class="contato-detail">
+          <div class="contato-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <p class="contato-detail-label">WhatsApp</p>
+            <p class="contato-detail-value">+55 (47) 9 0000-0000</p>
+          </div>
+        </div>
+        <div class="contato-detail">
+          <div class="contato-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <p class="contato-detail-label">E-mail</p>
+            <p class="contato-detail-value">contato@strattonoakmont.com.br</p>
+          </div>
+        </div>
+        <div class="contato-detail">
+          <div class="contato-detail-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <p class="contato-detail-label">Horario de Atendimento</p>
+            <p class="contato-detail-value">Segunda a Sexta, das 8h as 18h</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mapa-wrapper">
+      <span class="mapa-label">Localizacao</span>
+      <div class="mapa-container">
+        <div class="mapa-overlay"></div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3565.1234!2d-48.7345!3d-26.3715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94d8c8bbde4f1111%3A0x1234567890abcdef!2sR.%20Giliardi%20Igor%20de%20Mira%2C%2025%20-%20Itinga%2C%20Araquari%20-%20SC%2C%2089245-000!5e0!3m2!1spt!2sbr!4v1234567890"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localizacao Stratton Oakmont">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-brand-text">Stratton Oakmont, Inc.</p>
+      <span class="footer-brand-sub">Presenca Digital de Alto Padrao</span>
+      <p class="footer-about">Transformamos negocios comuns em referencias digitais do seu setor. Sites estrategicos e trafego pago de alta performance — para empresas que levam crescimento a serio.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Servicos</p>
+      <ul class="footer-links">
+        <li><a href="#servicos">Sites de Alta Conversao</a></li>
+        <li><a href="#servicos">Trafego Pago</a></li>
+        <li><a href="#servicos">Landing Pages</a></li>
+        <li><a href="#servicos">SEO Organico</a></li>
+        <li><a href="#servicos">Funis de Venda</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Empresa</p>
+      <ul class="footer-links">
+        <li><a href="#porque">Nossos Diferenciais</a></li>
+        <li><a href="#processo">Nosso Processo</a></li>
+        <li><a href="#depoimentos">Clientes</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">2024 Stratton Oakmont, Inc. Todos os direitos reservados. Araquari, Santa Catarina.</p>
+    <p class="footer-legal">Excelencia em cada projeto</p>
+  </div>
+</footer>
+
+<script>
+  // Partículas
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 16) + 's';
+    p.style.animationDelay = (Math.random() * 12) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    p.style.opacity = Math.random() * 0.5;
+    container.appendChild(p);
+  }
+
+  // Barra de progresso
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.stat-item, .servico-card, .razao-item, .passo, .depo-card').forEach(el => observer.observe(el));
+
+  // Contador animado
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 1800;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current) + (el.dataset.target === '94' ? '%' : '+');
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.stat-number').forEach(animateCounter);
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const statsSection = document.getElementById('stats');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // Navbar scroll compacto
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 80) {
+      nav.style.padding = '12px 60px';
+    } else {
+      nav.style.padding = '20px 60px';
+    }
+  });
+</script>
+</body>
+</html>
